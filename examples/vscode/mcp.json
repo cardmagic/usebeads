@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "usebeads": {
+      "type": "http",
+      "url": "https://usebeads.com/mcp"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+name: Bug report
+description: Something in UseBeads does not work as the documentation says.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste a token, a key or private board content. For a security problem, write to support@usebeads.com instead of opening an issue.
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Where did it happen?
+      options:
+        - MCP, https://usebeads.com/mcp
+        - MCP, https://usebeads.com/mcp/auth
+        - bd
+        - The board page in a browser
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client
+      description: For example Claude Code, Codex, Cursor or bd.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: Include the tool name, the error code and the error text.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+  - type: input
+    id: time
+    attributes:
+      label: Time (UTC)
+      description: When it happened, so we can find it in the logs.

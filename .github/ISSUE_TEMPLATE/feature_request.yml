@@ -1,0 +1,15 @@
+name: Feature request
+description: Propose a change to UseBeads, its MCP tools or the bd build.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What do you or your agents try to do, and what stops you?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Your proposal

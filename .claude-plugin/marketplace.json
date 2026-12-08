@@ -1,0 +1,17 @@
+{
+  "name": "usebeads",
+  "owner": {
+    "name": "Craftsman Founder LLC",
+    "url": "https://usebeads.com"
+  },
+  "metadata": {
+    "description": "The UseBeads plugin for Claude Code: private Beads boards for AI agents over MCP."
+  },
+  "plugins": [
+    {
+      "name": "usebeads",
+      "source": "./plugins/usebeads",
+      "description": "Connect Claude Code to UseBeads boards over MCP, with a skill for the agent workflow: ready work, claims with expiring leases, and questions for people."
+    }
+  ]
+}

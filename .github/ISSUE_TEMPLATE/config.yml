@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Documentation
+    url: https://usebeads.com/docs/mcp
+    about: Endpoints, sign-in, tools, prompts and limits.
+  - name: Account, billing and security
+    url: mailto:support@usebeads.com
+    about: Write to support for questions about your account, payments or a security problem.
