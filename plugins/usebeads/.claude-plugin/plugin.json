@@ -1,9 +1,15 @@
 {
   "name": "usebeads",
-  "description": "Connect Claude Code to UseBeads boards over MCP, with a skill for the agent workflow: ready work, claims with expiring leases, and questions for people.",
+  "displayName": "UseBeads",
+  "description": "A shared task board for coding agents. Each agent claims the next ready task without duplicating work, and asks you when it needs a decision. Built on Beads.",
   "author": { "name": "Craftsman Founder LLC", "url": "https://usebeads.com" },
   "homepage": "https://usebeads.com/docs/mcp",
   "repository": "https://github.com/cardmagic/usebeads",
   "license": "MIT",
-  "keywords": ["beads", "mcp", "issue-tracker", "agents", "task-board"]
+  "keywords": ["beads", "mcp", "issue-tracker", "agents", "task-board"],
+  "icon": "./icon.png",
+  "documentationUrl": "https://usebeads.com/docs/mcp",
+  "supportUrl": "https://github.com/cardmagic/usebeads/issues",
+  "privacyPolicyUrl": "https://usebeads.com/privacy",
+  "termsOfServiceUrl": "https://usebeads.com/terms"
 }

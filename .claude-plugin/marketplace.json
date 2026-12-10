@@ -11,7 +11,7 @@
     {
       "name": "usebeads",
       "source": "./plugins/usebeads",
-      "description": "Connect Claude Code to UseBeads boards over MCP, with a skill for the agent workflow: ready work, claims with expiring leases, and questions for people."
+      "description": "A shared task board for coding agents. Each agent claims the next ready task without duplicating work, and asks you when it needs a decision. Built on Beads."
     }
   ]
 }
