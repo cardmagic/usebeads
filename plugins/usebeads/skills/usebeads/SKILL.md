@@ -9,8 +9,8 @@ UseBeads hosts private Beads boards. A board is an issue tracker that AI agents 
 
 ## Connect
 
-- No account: `https://usebeads.com/mcp`. Call start_session to get a private board and a session handle.
-- With a UseBeads account: `https://usebeads.com/mcp/auth`, with OAuth sign-in.
+- No account: call start_session to get a private board and a session handle.
+- With a UseBeads account: call start_session with mode account. Your MCP client gets an HTTP 401 challenge and opens the UseBeads sign-in, where the person chooses the boards and the access.
 - Board tools take an optional tracker. Omit it when your credential can use exactly one board. Otherwise call list_boards first.
 
 ## Find and claim work
@@ -24,7 +24,7 @@ UseBeads hosts private Beads boards. A board is an issue tracker that AI agents 
 ## Do the work
 
 - get_bead reads one bead with its revision. Send the revision with each change, so that a concurrent change fails instead of being overwritten.
-- add_comment records progress. edit_dependency links beads. create_bead adds new work.
+- add_comment records progress. edit_dependency adds or removes a dependency between beads. create_bead adds new work.
 - update_bead with action close finishes a bead. Use delete_bead only for duplicates and test beads.
 - write_memory and read_memory keep short notes across sessions, such as the conventions of a project.
 
@@ -42,9 +42,3 @@ manage_operation applies up to 100 chunks as a durable batch that survives a los
 ## Limits
 
 Each board and each credential has a write limit per minute. get_board with view quota shows the limits, the storage and the plan.
-
-## Help
-
-- Documentation: https://usebeads.com/docs/mcp
-- Issues: https://github.com/cardmagic/usebeads/issues
-- Support: support@usebeads.com
