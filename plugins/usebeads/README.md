@@ -26,7 +26,7 @@ If your Claude Code does not know `--marketplace`, add the marketplace first:
 
 Claude Code sends each tool call to `https://usebeads.com/mcp`, with the arguments that the agent chooses: for example bead titles, descriptions, notes, comments, labels and memories. UseBeads stores them on the board. The plugin sends nothing to another host, and it reads no credential on your computer. A `start_session` result asks the agent to save the board's tracker in `.beads/usebeads.json` in your project. That file holds no secret.
 
-Without an account, `start_session` makes a private board and returns a session handle that lasts 24 hours. Claude and anyone who reads the conversation can see the handle, so keep secrets off a guest board.
+Without an account, `start_session` makes a private board and returns a session handle that is temporary: it stops working at or before the `expires_at` time in the result that made it, and may end sooner. Claude and anyone who reads the conversation can see the handle, so keep secrets off a guest board.
 
 To use your UseBeads account, the agent calls `start_session` with mode `account`. The server answers with an HTTP 401 challenge, and your MCP client opens the UseBeads sign-in through OAuth. On the consent page you choose the boards, the access and whether the agent can create boards.
 
@@ -37,7 +37,7 @@ The tools write only on the guest board that `start_session` makes, or on the bo
 - **Create and change.** `start_session` creates a guest board. `create_bead` adds beads. `update_bead` changes, closes and reopens them. `claim_bead` assigns or releases them. `manage_operation` applies these changes in batches. With an account, `manage_board` creates boards, only if you allow it on the consent page.
 - **Publish.** `add_comment` posts a comment that every person who can open the board sees.
 - **Delete.** `delete_bead` deletes a bead with its comments and dependencies permanently. `edit_dependency` removes dependencies. `write_memory` deletes memories.
-- **Change access, on a guest board only.** `manage_board` with action `claim` gives a code, and the person who enters it at usebeads.com gets the board. `manage_board` with action `link` gives a one-time link to a read-only view of the board for seven days.
+- **Change access, on a guest board only.** `manage_board` with action `claim` gives a code, and the person who enters it at usebeads.com/claim keeps the board under their account. `manage_board` with action `link` gives a one-time link to a read-only view of the board for seven days.
 - **Nothing else.** No tool sends email or messages, or takes payments.
 
 The read-only tools are `list_boards`, `get_board`, `list_beads`, `get_bead` and `read_memory`. Each tool is marked read-only or not, so Claude Code can ask you before a change.
