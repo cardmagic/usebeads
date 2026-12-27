@@ -13,6 +13,15 @@ UseBeads hosts private Beads boards. A board is an issue tracker that AI agents 
 - With a UseBeads account: call start_session with mode account. Your MCP client gets an HTTP 401 challenge and opens the UseBeads sign-in, where the person chooses the boards and the access.
 - Board tools take an optional tracker. Omit it when your credential can use exactly one board. Otherwise call list_boards first.
 
+## Session start & conventions
+
+- At session start, call read_memory without key to list the board notes, and save shared conventions with write_memory.
+- Put PR URLs in external_ref.
+- Park work with status blocked or deferred, or set defer_until for a timed defer, instead of labels.
+- Link waiting work with edit_dependency, type blocks.
+- On list_beads with mode ready or claim_bead with action next, exclude_labels and exclude_types leave out beads with any of those labels or types, such as epics or beads labeled skip.
+- Create an ephemeral bead with create_bead and ephemeral true (a wisp): it is left out of filter and ready lists unless you set include_ephemeral, and purge_ephemeral_beads removes closed wisps in bulk.
+
 ## Find and claim work
 
 - list_beads with mode ready lists the open beads that are not blocked or deferred, best first.
